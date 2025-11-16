@@ -1,0 +1,312 @@
+{
+	"info": {
+		"_postman_id": "3184c4df-11e6-47fc-9baa-d85ac076f4da",
+		"name": "microservices-demo",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "15865319"
+	},
+	"item": [
+		{
+			"name": "CatalogApp",
+			"item": [
+				{
+					"name": "GET_PRODUCTS_BY_SKU",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/v1/catalog/bySku?sku=pp5006380337",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"v1",
+								"catalog",
+								"bySku"
+							],
+							"query": [
+								{
+									"key": "sku",
+									"value": "pp5006380337"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET_PRODUCT_BY_UNIQUE_ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/v1/catalog/byId?id=93e5272c51d8cce02597e3ce67b7ad0a",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"v1",
+								"catalog",
+								"byId"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "93e5272c51d8cce02597e3ce67b7ad0a"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "InventoryApp",
+			"item": [
+				{
+					"name": "GET_INVENTORY_BY_IDS",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n    \"b6c0b6bea69c722939585baeac73c13d\",\n    \"93e5272c51d8cce02597e3ce67b7ad0a\"\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8082/api/v1/inventory"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "ProductApp",
+			"item": [
+				{
+					"name": "GET_AVAILABLE_PRODUCT_BY_ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/v1/product/byId?id=b6c0b6bea69c722939585baeac73c13d",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"v1",
+								"product",
+								"byId"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "b6c0b6bea69c722939585baeac73c13d"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET_AVAILABLE_PRODUCTS_BY_SKU",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/v1/product/bySku?sku=pp5006380337",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"v1",
+								"product",
+								"bySku"
+							],
+							"query": [
+								{
+									"key": "sku",
+									"value": "pp5006380337"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "ConfigServer",
+			"item": [
+				{
+					"name": "GET_CONFIG_SERVER",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8888/ConfigServer/default"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "GatewayApp",
+			"item": [
+				{
+					"name": "GATEWAY_GET_AVAILABLE_PRODUCT_BY_ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8765/productapplication/api/v1/product/byId?id=93e5272c51d8cce02597e3ce67b7ad0a",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8765",
+							"path": [
+								"productapplication",
+								"api",
+								"v1",
+								"product",
+								"byId"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "93e5272c51d8cce02597e3ce67b7ad0a"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GATEWAY_GET_AVAILABLE_PRODUCT_BY_SKU",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8765/productapplication/api/v1/product/bySku?sku=pp5006380337",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8765",
+							"path": [
+								"productapplication",
+								"api",
+								"v1",
+								"product",
+								"bySku"
+							],
+							"query": [
+								{
+									"key": "sku",
+									"value": "pp5006380337"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GATEWAY_GET_PRODUCT_BY_UNIQ_ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8765/catalogapplication/api/v1/catalog/byId?id=b6c0b6bea69c722939585baeac73c13d",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8765",
+							"path": [
+								"catalogapplication",
+								"api",
+								"v1",
+								"catalog",
+								"byId"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "b6c0b6bea69c722939585baeac73c13d"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GATEWAY_GET_PRODUCTS_BY_SKU",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8765/catalogapplication/api/v1/catalog/bySku?sku=pp5006380337",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8765",
+							"path": [
+								"catalogapplication",
+								"api",
+								"v1",
+								"catalog",
+								"bySku"
+							],
+							"query": [
+								{
+									"key": "sku",
+									"value": "pp5006380337"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GATEWAY_GET_INVENTORY_BY_IDS",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n    \"b6c0b6bea69c722939585baeac73c13d\",\n    \"93e5272c51d8cce02597e3ce67b7ad0a\"\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8765/inventoryapplication/api/v1/inventory"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "ServiceRegistry",
+			"item": []
+		}
+	]
+}
